@@ -381,7 +381,11 @@ const forwardUpdate = (update: ViewUpdate) => {
   const selFrom = offset + main.from;
   const selTo = offset + main.to;
 
-  if (pmSel.from != selFrom || pmSel.to != selTo) {
+  // docChanged alone is sufficient: a same-length replacement (IME
+  // confirmation, browser autocorrect) keeps the caret unmoved, so the
+  // translated CM selection equals the PM selection. Dropping the change
+  // here desyncs CM and PM and later edits get applied on a stale base.
+  if (update.docChanged || pmSel.from != selFrom || pmSel.to != selTo) {
     const tr = props.editor.view.state.tr;
     update.changes.iterChanges((fromA, toA, fromB, toB, text) => {
       if (text.length) {
@@ -454,14 +458,20 @@ watch(
         newEnd--;
       }
       updating = true;
-      cm.dispatch({
-        changes: {
-          from: start,
-          to: curEnd,
-          insert: newText.slice(start, newEnd),
-        },
-      });
-      updating = false;
+      try {
+        cm.dispatch({
+          changes: {
+            from: start,
+            to: curEnd,
+            insert: newText.slice(start, newEnd),
+          },
+        });
+      } finally {
+        // The flag must be reset even when dispatch throws (e.g. a diff
+        // range landing inside a surrogate pair), otherwise every later
+        // forwardUpdate would be skipped forever.
+        updating = false;
+      }
     }
   },
   { deep: true }
