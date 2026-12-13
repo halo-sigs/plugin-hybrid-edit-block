@@ -7,3 +7,5 @@ declare module "*.vue" {
 }
 
 declare module "turndown-plugin-gfm";
+
+declare module "@susisu/mte-kernel";
