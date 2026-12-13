@@ -10,13 +10,12 @@ import {
   type EditorState,
   type ExtensionOptions,
 } from "@halo-dev/richtext-editor";
+import { IconBookRead, IconDeleteBin } from "@halo-dev/components";
 import { markRaw } from "vue";
-import MdiLanguageMarkdown from "~icons/mdi/language-markdown";
 import CodeMirrorView from "./CodeMirrorView.vue";
 import marked from "../utils/markdown";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
-import MdiDeleteForeverOutline from "~icons/mdi/delete-forever-outline?color=red";
 import { deleteNode } from "../utils/delete-node";
 import { codeMirrorNodeViewOptions } from "./code-mirror-node-view";
 import {
@@ -106,7 +105,7 @@ const MarkdownEdited: Node = Node.create<ExtensionOptions>({
       getCommandMenuItems() {
         return {
           priority: 82,
-          icon: markRaw(MdiLanguageMarkdown),
+          icon: markRaw(IconBookRead),
           title: "Markdown 编辑块",
           keywords: ["markdown", "编辑块"],
           command: ({ editor, range }: { editor: Editor; range: Range }) => {
@@ -127,7 +126,7 @@ const MarkdownEdited: Node = Node.create<ExtensionOptions>({
             component: markRaw(ToolboxItem),
             props: {
               editor,
-              icon: markRaw(MdiLanguageMarkdown),
+              icon: markRaw(IconBookRead),
               title: "Markdown 编辑块",
               action: () => {
                 editor
@@ -154,7 +153,8 @@ const MarkdownEdited: Node = Node.create<ExtensionOptions>({
             {
               priority: 100,
               props: {
-                icon: markRaw(MdiDeleteForeverOutline),
+                icon: markRaw(IconDeleteBin),
+                iconStyle: "color: var(--ui-color-danger)",
                 title: "删除",
                 action: ({ editor }: { editor: Editor }) => {
                   deleteNode(MarkdownEdited.name, editor);
