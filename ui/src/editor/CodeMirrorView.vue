@@ -602,43 +602,45 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hybrid-edit-block:not(.ProseMirror-selectednode):not(
-    .ProseMirror-selectednoderange
-  ):not(.range-fake-selection):hover {
-  outline-color: #55c6a0;
-}
+@layer halo-plugins.hybrid-edit-block {
+  .hybrid-edit-block:not(.ProseMirror-selectednode):not(
+      .ProseMirror-selectednoderange
+    ):not(.range-fake-selection):hover {
+    outline-color: #55c6a0;
+  }
 
-:deep(.cm-editor) {
-  min-height: 10em;
-  height: 100%;
-  flex: 1;
-}
+  :deep(.cm-editor) {
+    min-height: 10em;
+    height: 100%;
+    flex: 1;
+  }
 
-:deep(.cm-editor.cm-focused) {
-  outline: none;
-}
+  :deep(.cm-editor.cm-focused) {
+    outline: none;
+  }
 
-:deep(.cm-line) {
-  color: #394047;
-  line-height: 1.5rem;
-}
+  :deep(.cm-line) {
+    color: #394047;
+    line-height: 1.5rem;
+  }
 
-:deep(.cm-gutters) {
-  background: none;
-  border: none;
-  color: #ced4d9;
-  line-height: 1.5rem;
-  min-width: 2em;
-}
+  :deep(.cm-gutters) {
+    background: none;
+    border: none;
+    color: #ced4d9;
+    line-height: 1.5rem;
+    min-width: 2em;
+  }
 
-:deep(.cm-lineNumbers) {
-  min-width: 2em;
-}
+  :deep(.cm-lineNumbers) {
+    min-width: 2em;
+  }
 
-:deep(.cm-gutterElement) {
-  min-width: 2em;
-  text-align: right;
-  padding-right: 0.5em;
-  background-color: white;
+  :deep(.cm-gutterElement) {
+    min-width: 2em;
+    text-align: right;
+    padding-right: 0.5em;
+    background-color: white;
+  }
 }
 </style>

@@ -10,11 +10,6 @@ export default viteConfig({
         "@": path.resolve(import.meta.dirname, "src"),
       },
     },
-    plugins: [
-      Icons({ compiler: "vue3" }),
-      UnoCSS({
-        mode: "vue-scoped",
-      }),
-    ],
+    plugins: [Icons({ compiler: "vue3" }), UnoCSS()],
   },
 });
