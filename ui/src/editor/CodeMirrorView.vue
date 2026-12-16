@@ -572,11 +572,10 @@ onBeforeUnmount(() => {
     </div>
 
     <div
-      class=":uno: min-h-[2em]"
       :class="[
         isSplitMode
           ? ':uno: flex flex-row gap-[1px] bg-[#e4e7ed] min-h-[400px]'
-          : '',
+          : ':uno: min-h-[2em]',
         isPreviewMode && !isSplitMode ? ':uno: p-3' : '',
       ]"
       :style="{ display: collapsed ? 'none' : '' }"
@@ -585,11 +584,11 @@ onBeforeUnmount(() => {
       <template v-if="isSplitMode">
         <div
           ref="editorContainerRef"
-          class=":uno: flex-1 min-w-0 bg-white overflow-auto flex flex-col"
+          class=":uno: grow shrink basis-1/2 min-w-0 bg-white overflow-auto flex flex-col"
         ></div>
         <div
           ref="previewContainerRef"
-          class=":uno: flex-1 min-w-0 bg-white overflow-auto p-3 [&_.html-edited]:pointer-events-none [&_.markdown-edited]:pointer-events-none"
+          class=":uno: grow shrink basis-1/2 min-w-0 bg-white overflow-auto p-3 [&_.html-edited]:pointer-events-none [&_.markdown-edited]:pointer-events-none"
         ></div>
       </template>
 
