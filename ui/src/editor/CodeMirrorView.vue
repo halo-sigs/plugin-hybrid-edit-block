@@ -584,7 +584,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <node-view-wrapper
-    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-border rounded-base overflow-hidden transition-all"
+    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-border rounded-[var(--ui-radius)] overflow-hidden transition-all"
     contenteditable="false"
   >
     <div
@@ -610,7 +610,7 @@ onBeforeUnmount(() => {
           </template>
         </VButton>
         <span
-          class=":uno: text-control-md font-medium text-foreground-secondary"
+          class=":uno: text-[length:var(--ui-control-font-size-md)]/[var(--ui-control-line-height-md)] font-[500] text-foreground-secondary"
           >{{ blockLabel }} 编辑块</span
         >
       </div>
