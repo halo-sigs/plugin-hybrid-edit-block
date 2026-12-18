@@ -10,7 +10,7 @@ import {
 import type { EditorView, KeyBinding, ViewUpdate } from "@codemirror/view";
 import { classHighlighter } from "@lezer/highlight";
 import { PreviewRenderer } from "./preview-renderer";
-import { IconArrowRight, VButton } from "@halo-dev/components";
+import { VButton } from "@halo-dev/components";
 import {
   Selection,
   TextSelection,
@@ -21,6 +21,7 @@ import {
   NodeViewWrapper,
   nodeViewProps,
 } from "@halo-dev/richtext-editor";
+import MingcuteRightSmallFill from "~icons/mingcute/right-small-fill";
 import type { Line, SelectionRange } from "@codemirror/state";
 import { fetchSettings } from "../utils/settings";
 import { loadLanguageExtensions } from "./language-extensions";
@@ -595,20 +596,15 @@ onBeforeUnmount(() => {
         class=":uno: flex items-center gap-2"
         @click.self="collapsed ? (collapsed = false) : null"
       >
-        <VButton
-          variant="ghost"
-          size="md"
-          shape="circle"
-          :aria-label="collapsed ? '展开' : '收起'"
-          @click="collapsed = !collapsed"
+        <button
+          class=":uno: flex items-center justify-center w-8 h-8 p-0 bg-transparent border-none rounded-[var(--ui-radius)] cursor-pointer transition-all duration-200 text-foreground-secondary hover:bg-surface-hover active:bg-surface-pressed"
+          @click.stop="collapsed = !collapsed"
         >
-          <template #icon>
-            <IconArrowRight
-              class="transition-transform duration-200"
-              :class="{ 'rotate-90': !collapsed }"
-            />
-          </template>
-        </VButton>
+          <MingcuteRightSmallFill
+            class=":uno: w-6 h-6 transition-transform duration-200"
+            :class="{ ':uno: rotate-90': !collapsed }"
+          />
+        </button>
         <span
           class=":uno: text-[length:var(--ui-control-font-size-md)]/[var(--ui-control-line-height-md)] font-[500] text-foreground-secondary"
           >{{ blockLabel }} 编辑块</span

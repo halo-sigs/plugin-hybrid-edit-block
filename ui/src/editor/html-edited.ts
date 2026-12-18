@@ -10,9 +10,10 @@ import {
   type EditorState,
   type ExtensionOptions,
 } from "@halo-dev/richtext-editor";
-import { IconCodeBoxLine, IconDeleteBin } from "@halo-dev/components";
 import { markRaw } from "vue";
+import MdiLanguageHtml5 from "~icons/mdi/language-html5";
 import CodeMirrorView from "./CodeMirrorView.vue";
+import MdiDeleteForeverOutline from "~icons/mdi/delete-forever-outline?color=red";
 import { deleteNode } from "../utils/delete-node";
 import { codeMirrorNodeViewOptions } from "./code-mirror-node-view";
 import {
@@ -76,7 +77,7 @@ const HtmlEdited: Node = Node.create<ExtensionOptions>({
       getCommandMenuItems() {
         return {
           priority: 81,
-          icon: markRaw(IconCodeBoxLine),
+          icon: markRaw(MdiLanguageHtml5),
           title: "HTML 编辑块",
           keywords: ["html", "编辑块"],
           command: ({ editor, range }: { editor: Editor; range: Range }) => {
@@ -96,7 +97,7 @@ const HtmlEdited: Node = Node.create<ExtensionOptions>({
             component: markRaw(ToolboxItem),
             props: {
               editor,
-              icon: markRaw(IconCodeBoxLine),
+              icon: markRaw(MdiLanguageHtml5),
               title: "HTML 编辑块",
               action: () => {
                 editor.chain().addHtmlEdited().setSelectHtmlNode().run();
@@ -118,8 +119,7 @@ const HtmlEdited: Node = Node.create<ExtensionOptions>({
             {
               priority: 100,
               props: {
-                icon: markRaw(IconDeleteBin),
-                iconStyle: "color: var(--ui-color-danger)",
+                icon: markRaw(MdiDeleteForeverOutline),
                 title: "删除",
                 action: ({ editor }: { editor: Editor }) => {
                   deleteNode(HtmlEdited.name, editor);

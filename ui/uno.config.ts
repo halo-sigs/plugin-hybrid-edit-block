@@ -1,4 +1,9 @@
-import { defineConfig, presetWind4, transformerCompileClass } from "unocss";
+import {
+  defineConfig,
+  presetIcons,
+  presetWind4,
+  transformerCompileClass,
+} from "unocss";
 import presetHaloDesignTokens from "@halo-dev/design-tokens/unocss";
 
 const pluginId = "hybrid-edit-block";
@@ -24,6 +29,9 @@ export default defineConfig({
       },
     }),
     haloDesignTokens,
+    presetIcons({
+      warn: true,
+    }),
   ],
   postprocess: [
     (util) => {
