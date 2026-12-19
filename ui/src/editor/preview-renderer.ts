@@ -1,3 +1,5 @@
+import contentCss from "@halo-dev/content-css/content.css?inline";
+import haloUiPresetCss from "@halo-dev/content-css/presets/halo-ui.css?inline";
 import marked from "../utils/markdown";
 
 /**
@@ -7,12 +9,20 @@ import marked from "../utils/markdown";
 export class PreviewRenderer {
   private blockType: string;
   private shadowRoot: ShadowRoot;
+  private previewNode: HTMLElement | null = null;
   private lastRenderedContent: string | Node | undefined = undefined;
 
   constructor(blockType: string, container: HTMLElement) {
     this.blockType = blockType;
     // 创建 Shadow DOM 用于内容隔离
     this.shadowRoot = container.attachShadow({ mode: "closed" });
+    this.injectContentStyles();
+  }
+
+  private injectContentStyles(): void {
+    const style = document.createElement("style");
+    style.textContent = `${contentCss}\n${haloUiPresetCss}`;
+    this.shadowRoot.appendChild(style);
   }
 
   /**
@@ -31,26 +41,25 @@ export class PreviewRenderer {
     this.lastRenderedContent = content;
     this.clearContainer();
 
-    let previewNode: HTMLElement;
-
     if (typeof content === "string") {
-      previewNode = this.createPreviewFromText(content);
+      this.previewNode = this.createPreviewFromText(content);
     } else {
-      previewNode = content.cloneNode(true) as HTMLElement;
+      this.previewNode = content.cloneNode(true) as HTMLElement;
+      this.previewNode.classList.add("halo-content");
     }
 
-    this.shadowRoot.appendChild(previewNode);
+    this.shadowRoot.appendChild(this.previewNode);
   }
 
   private createPreviewFromText(text: string): HTMLElement {
     const container = document.createElement("div");
 
     if (this.blockType === "markdown") {
-      container.classList.add("markdown-edited");
+      container.classList.add("halo-content", "markdown-edited");
       const htmlContent = marked.parse(text || "");
       container.innerHTML = htmlContent;
     } else {
-      container.classList.add("html-edited");
+      container.classList.add("halo-content", "html-edited");
       container.innerHTML = text;
     }
 
@@ -58,9 +67,8 @@ export class PreviewRenderer {
   }
 
   private clearContainer(): void {
-    while (this.shadowRoot.firstChild) {
-      this.shadowRoot.removeChild(this.shadowRoot.firstChild);
-    }
+    this.previewNode?.remove();
+    this.previewNode = null;
   }
 
   setBlockType(blockType: string): void {

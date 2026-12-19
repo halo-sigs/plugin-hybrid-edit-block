@@ -585,7 +585,7 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <node-view-wrapper
-    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-border rounded-base overflow-hidden transition-all"
+    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-border rounded-[var(--ui-radius)] overflow-hidden transition-all"
     contenteditable="false"
   >
     <div
@@ -597,7 +597,7 @@ onBeforeUnmount(() => {
         @click.self="collapsed ? (collapsed = false) : null"
       >
         <button
-          class=":uno: flex items-center justify-center w-8 h-8 p-0 bg-transparent border-none rounded-base cursor-pointer transition-all duration-200 text-foreground-secondary hover:bg-surface-hover active:bg-surface-pressed"
+          class=":uno: flex items-center justify-center w-8 h-8 p-0 bg-transparent border-none rounded-[var(--ui-radius)] cursor-pointer transition-all duration-200 text-foreground-secondary hover:bg-surface-hover active:bg-surface-pressed"
           @click.stop="collapsed = !collapsed"
         >
           <MingcuteRightSmallFill
@@ -606,13 +606,13 @@ onBeforeUnmount(() => {
           />
         </button>
         <span
-          class=":uno: text-control-md font-medium text-foreground-secondary"
+          class=":uno: text-[length:var(--ui-control-font-size-md)]/[var(--ui-control-line-height-md)] font-[500] text-foreground-secondary"
           >{{ blockLabel }} 编辑块</span
         >
       </div>
 
       <div class=":uno: flex gap-2">
-        <VButton ghost type="secondary" size="sm" @click="toggleSplitMode">
+        <VButton variant="ghost" size="sm" @click="toggleSplitMode">
           {{ isSplitMode ? "退出分屏" : "分屏" }}
         </VButton>
         <VButton v-if="!isSplitMode" size="sm" @click="togglePreviewMode">
