@@ -69,6 +69,9 @@ importers:
         specifier: ^1.0.15
         version: 1.0.15
     devDependencies:
+      '@halo-dev/design-tokens':
+        specifier: ^2.28.0
+        version: 2.28.0
       '@halo-dev/richtext-editor':
         specifier: ^2.28.0
         version: 2.28.0(axios@1.19.0)(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.3)(vue@3.5.47(typescript@5.9.3))
@@ -328,6 +331,9 @@ packages:
 
   '@halo-dev/content-css@2.28.0':
     resolution: {integrity: sha512-mIe37x5AI0LVnKuZFxoCqte5hpdGcVKyEa8sJpEtIZScNRrA6S7Py2eLKwdGr1iZJhLGbng6VkpCcg4jjzABgw==}
+
+  '@halo-dev/design-tokens@2.28.0':
+    resolution: {integrity: sha512-cRmVOUR02VztRcsYxbueHZ/uRbFVR7KbtLaoe4TG5bWvPvYvR/PMoJuVOOWllhLAqfOPE6YFx98DtIvc0qNR/g==}
 
   '@halo-dev/richtext-editor@2.28.0':
     resolution: {integrity: sha512-AWTqCVTh0G8BHTMBrtOXPeSOYG+OTODU4zI2m5JxD7MI1F3XuIRVL+OgJivyclJ6qR7pb0KeBwfucTQmxkIomQ==}
@@ -3399,6 +3405,8 @@ snapshots:
       vue: 3.5.47(typescript@5.9.3)
 
   '@halo-dev/content-css@2.28.0': {}
+
+  '@halo-dev/design-tokens@2.28.0': {}
 
   '@halo-dev/richtext-editor@2.28.0(axios@1.19.0)(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.44.3)(vue@3.5.47(typescript@5.9.3))':
     dependencies:
