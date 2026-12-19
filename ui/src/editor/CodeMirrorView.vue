@@ -8,6 +8,7 @@ import {
   computed,
 } from "vue";
 import type { EditorView, KeyBinding, ViewUpdate } from "@codemirror/view";
+import { classHighlighter } from "@lezer/highlight";
 import { PreviewRenderer } from "./preview-renderer";
 import { VButton } from "@halo-dev/components";
 import {
@@ -57,6 +58,7 @@ const blockLabel = computed<string>(() => {
       return blockType.value;
   }
 });
+
 let cm: EditorView | undefined;
 let updating = false;
 let previewRenderer: PreviewRenderer | undefined;
@@ -213,7 +215,7 @@ const createCodeMirror = async (doc: string): Promise<void> => {
   const [
     { EditorView, keymap, drawSelection },
     { defaultKeymap },
-    { syntaxHighlighting, defaultHighlightStyle },
+    { syntaxHighlighting },
     { autocompletion },
   ] = await Promise.all([
     import("@codemirror/view"),
@@ -230,13 +232,60 @@ const createCodeMirror = async (doc: string): Promise<void> => {
     return;
   }
 
+  const tokenTheme = EditorView.theme({
+    "&": {
+      color: "var(--ui-color-foreground)",
+      backgroundColor: "transparent",
+      colorScheme: "inherit",
+    },
+    "&.cm-focused": {
+      outline: "none",
+    },
+    ".cm-scroller": {
+      fontFamily: "var(--ui-font-mono)",
+      fontSize: "var(--ui-control-font-size-md)",
+    },
+    ".cm-content": {
+      caretColor: "var(--ui-color-foreground)",
+    },
+    ".cm-cursor, .cm-dropCursor": {
+      borderLeftColor: "var(--ui-color-foreground)",
+    },
+    "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection":
+      {
+        backgroundColor: "var(--ui-color-selection-background)",
+      },
+    ".cm-activeLine": {
+      backgroundColor: "var(--ui-color-surface-muted)",
+    },
+    ".cm-gutters": {
+      backgroundColor: "var(--ui-color-surface-subtle)",
+      color: "var(--ui-color-foreground-muted)",
+      border: "none",
+    },
+    ".cm-activeLineGutter": {
+      backgroundColor: "var(--ui-color-surface-muted)",
+      color: "var(--ui-color-foreground)",
+    },
+    ".cm-tooltip": {
+      backgroundColor: "var(--ui-color-surface-elevated)",
+      color: "var(--ui-color-foreground)",
+      border: "1px solid var(--ui-color-border)",
+    },
+    ".cm-tooltip-autocomplete ul li[aria-selected]": {
+      backgroundColor: "var(--ui-color-surface-selected)",
+      color: "var(--ui-color-foreground)",
+    },
+  });
+
   cm = new EditorView({
     doc,
     extensions: [
       autocompletion(),
       keymap.of([...codeMirrorKeymap(), ...defaultKeymap]),
       drawSelection(),
-      syntaxHighlighting(defaultHighlightStyle),
+      tokenTheme,
+      syntaxHighlighting(classHighlighter),
       EditorView.updateListener.of((update) => {
         forwardUpdate(update);
         if (
@@ -536,11 +585,11 @@ onBeforeUnmount(() => {
 </script>
 <template>
   <node-view-wrapper
-    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-[#ccc] rounded overflow-hidden transition-all"
+    class="hybrid-edit-block :uno: mt-3 outline outline-1 outline-border rounded-base overflow-hidden transition-all"
     contenteditable="false"
   >
     <div
-      class=":uno: flex items-center justify-between px-3 py-2 bg-[#f5f7fa] border-b border-[#e4e7ed]"
+      class=":uno: flex items-center justify-between px-3 py-2 bg-surface-subtle border-b border-border"
       :class="{ ':uno: border-b-0': collapsed }"
     >
       <div
@@ -548,7 +597,7 @@ onBeforeUnmount(() => {
         @click.self="collapsed ? (collapsed = false) : null"
       >
         <button
-          class=":uno: flex items-center justify-center w-8 h-8 p-0 bg-transparent border-none rounded cursor-pointer transition-all duration-200 text-[#606266] hover:bg-black/6 active:bg-black/10"
+          class=":uno: flex items-center justify-center w-8 h-8 p-0 bg-transparent border-none rounded-base cursor-pointer transition-all duration-200 text-foreground-secondary hover:bg-surface-hover active:bg-surface-pressed"
           @click.stop="collapsed = !collapsed"
         >
           <MingcuteRightSmallFill
@@ -556,7 +605,8 @@ onBeforeUnmount(() => {
             :class="{ ':uno: rotate-90': !collapsed }"
           />
         </button>
-        <span class=":uno: text-sm font-medium text-[#606266]"
+        <span
+          class=":uno: text-control-md font-medium text-foreground-secondary"
           >{{ blockLabel }} 编辑块</span
         >
       </div>
@@ -574,7 +624,7 @@ onBeforeUnmount(() => {
     <div
       :class="[
         isSplitMode
-          ? ':uno: flex flex-row gap-[1px] bg-[#e4e7ed] min-h-[400px]'
+          ? ':uno: flex flex-row gap-[1px] bg-border min-h-[400px]'
           : ':uno: min-h-[2em]',
         isPreviewMode && !isSplitMode ? ':uno: p-3' : '',
       ]"
@@ -584,11 +634,11 @@ onBeforeUnmount(() => {
       <template v-if="isSplitMode">
         <div
           ref="editorContainerRef"
-          class=":uno: grow shrink basis-1/2 min-w-0 bg-white overflow-auto flex flex-col"
+          class=":uno: grow shrink basis-1/2 min-w-0 bg-surface overflow-auto flex flex-col"
         ></div>
         <div
           ref="previewContainerRef"
-          class=":uno: grow shrink basis-1/2 min-w-0 bg-white overflow-auto p-3 [&_.html-edited]:pointer-events-none [&_.markdown-edited]:pointer-events-none"
+          class=":uno: grow shrink basis-1/2 min-w-0 bg-surface overflow-auto p-3 [&_.html-edited]:pointer-events-none [&_.markdown-edited]:pointer-events-none"
         ></div>
       </template>
 
@@ -605,7 +655,7 @@ onBeforeUnmount(() => {
   .hybrid-edit-block:not(.ProseMirror-selectednode):not(
       .ProseMirror-selectednoderange
     ):not(.range-fake-selection):hover {
-    outline-color: #55c6a0;
+    outline-color: var(--ui-color-primary);
   }
 
   :deep(.cm-editor) {
@@ -619,14 +669,82 @@ onBeforeUnmount(() => {
   }
 
   :deep(.cm-line) {
-    color: #394047;
     line-height: 1.5rem;
   }
 
+  :deep(.tok-comment),
+  :deep(.tok-meta) {
+    color: var(--ui-color-foreground-muted);
+  }
+
+  :deep(.tok-keyword) {
+    color: var(--ui-color-primary-strong);
+  }
+
+  :deep(.tok-string),
+  :deep(.tok-deleted) {
+    color: var(--ui-color-danger-strong);
+  }
+
+  :deep(.tok-string2) {
+    color: var(--ui-color-warning-strong);
+  }
+
+  :deep(.tok-atom),
+  :deep(.tok-bool),
+  :deep(.tok-number),
+  :deep(.tok-literal),
+  :deep(.tok-inserted),
+  :deep(.tok-typeName),
+  :deep(.tok-namespace),
+  :deep(.tok-className),
+  :deep(.tok-macroName) {
+    color: var(--ui-color-success-strong);
+  }
+
+  :deep(.tok-variableName),
+  :deep(.tok-variableName2),
+  :deep(.tok-propertyName),
+  :deep(.tok-operator),
+  :deep(.tok-labelName),
+  :deep(.tok-punctuation) {
+    color: var(--ui-color-info-strong);
+  }
+
+  :deep(.tok-variableName.tok-definition),
+  :deep(.tok-variableName.tok-local),
+  :deep(.tok-propertyName.tok-definition) {
+    color: var(--ui-color-primary-strong);
+  }
+
+  :deep(.tok-link),
+  :deep(.tok-url) {
+    color: var(--ui-color-link);
+    text-decoration: underline;
+  }
+
+  :deep(.tok-heading) {
+    color: var(--ui-color-foreground);
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  :deep(.tok-strong) {
+    color: var(--ui-color-foreground);
+    font-weight: bold;
+  }
+
+  :deep(.tok-emphasis) {
+    color: var(--ui-color-foreground);
+    font-style: italic;
+  }
+
+  :deep(.tok-invalid) {
+    color: var(--ui-color-danger);
+  }
+
   :deep(.cm-gutters) {
-    background: none;
     border: none;
-    color: #ced4d9;
     line-height: 1.5rem;
     min-width: 2em;
   }
@@ -639,7 +757,6 @@ onBeforeUnmount(() => {
     min-width: 2em;
     text-align: right;
     padding-right: 0.5em;
-    background-color: white;
   }
 }
 </style>
