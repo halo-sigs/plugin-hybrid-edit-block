@@ -35,7 +35,7 @@ declare module "@halo-dev/richtext-editor" {
   }
 }
 
-const HtmlEdited = Node.create<ExtensionOptions>({
+const HtmlEdited: Node = Node.create<ExtensionOptions>({
   name: "html_edited",
 
   content: "text*",
@@ -112,8 +112,9 @@ const HtmlEdited = Node.create<ExtensionOptions>({
           shouldShow: ({ state }: { state: EditorState }): boolean => {
             return isHybridBlockActive(state, HtmlEdited.name);
           },
-          getReferencedVirtualElement: () =>
-            getHybridBlockVirtualElement(editor, HtmlEdited.name),
+          getReferencedVirtualElement: (): ReturnType<
+            typeof getHybridBlockVirtualElement
+          > => getHybridBlockVirtualElement(editor, HtmlEdited.name),
           items: [
             {
               priority: 100,
