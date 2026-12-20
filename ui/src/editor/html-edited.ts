@@ -15,7 +15,10 @@ import MdiLanguageHtml5 from "~icons/mdi/language-html5";
 import CodeMirrorView from "./CodeMirrorView.vue";
 import MdiDeleteForeverOutline from "~icons/mdi/delete-forever-outline?color=red";
 import { deleteNode } from "../utils/delete-node";
-import { codeMirrorNodeViewOptions } from "./code-mirror-node-view";
+import {
+  codeMirrorNodeViewOptions,
+  withoutContentDOM,
+} from "./code-mirror-node-view";
 import {
   getHybridBlockVirtualElement,
   isHybridBlockActive,
@@ -133,7 +136,9 @@ const HtmlEdited: Node = Node.create<ExtensionOptions>({
   },
 
   addNodeView() {
-    return VueNodeViewRenderer(CodeMirrorView, codeMirrorNodeViewOptions);
+    return withoutContentDOM(
+      VueNodeViewRenderer(CodeMirrorView, codeMirrorNodeViewOptions)
+    );
   },
 
   addCommands() {
